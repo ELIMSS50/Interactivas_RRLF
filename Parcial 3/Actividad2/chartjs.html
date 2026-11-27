@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Graficas con Chart.js</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Graficas con Chart.js</h1>
+    <p>Ventas por mes</p>
+
+    <h2>1. Barras</h2>
+    <div style="width:600px"><canvas id="barras"></canvas></div>
+
+    <h2>2. Lineas</h2>
+    <div style="width:600px"><canvas id="lineas"></canvas></div>
+
+    <h2>3. Pastel</h2>
+    <div style="width:400px"><canvas id="pastel"></canvas></div>
+
+    <h2>4. Dona</h2>
+    <div style="width:400px"><canvas id="dona"></canvas></div>
+
+    <h2>5. Radar</h2>
+    <div style="width:400px"><canvas id="radar"></canvas></div>
+
+    <h2>6. Area polar</h2>
+    <div style="width:400px"><canvas id="polar"></canvas></div>
+
+    <script>
+        const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'];
+        const ventas = [12, 19, 3, 5, 2, 3];
+        const colores = ['red', 'blue', 'yellow', 'green', 'purple', 'orange'];
+
+        function grafica(id, tipo) {
+            new Chart(document.getElementById(id), {
+                type: tipo,
+                data: {
+                    labels: meses,
+                    datasets: [{
+                        label: 'Ventas',
+                        data: ventas,
+                        backgroundColor: colores
+                    }]
+                }
+            });
+        }
+
+        grafica('barras', 'bar');
+        grafica('lineas', 'line');
+        grafica('pastel', 'pie');
+        grafica('dona', 'doughnut');
+        grafica('radar', 'radar');
+        grafica('polar', 'polarArea');
+    </script>
+</body>
+</html>

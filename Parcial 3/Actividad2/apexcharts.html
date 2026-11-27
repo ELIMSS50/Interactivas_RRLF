@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Graficas con ApexCharts</title>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body>
+    <h1>Graficas con ApexCharts</h1>
+    <p>Ventas por mes</p>
+
+    <h2>1. Barras</h2>
+    <div id="barras" style="width:600px"></div>
+
+    <h2>2. Lineas</h2>
+    <div id="lineas" style="width:600px"></div>
+
+    <h2>3. Area</h2>
+    <div id="area" style="width:600px"></div>
+
+    <h2>4. Pastel</h2>
+    <div id="pastel" style="width:400px"></div>
+
+    <h2>5. Dona</h2>
+    <div id="dona" style="width:400px"></div>
+
+    <h2>6. Radar</h2>
+    <div id="radar" style="width:400px"></div>
+
+    <script>
+        const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio'];
+        const ventas = [12, 19, 3, 5, 2, 3];
+
+        function graficaEjes(id, tipo) {
+            new ApexCharts(document.getElementById(id), {
+                chart: { type: tipo },
+                series: [{ name: 'Ventas', data: ventas }],
+                xaxis: { categories: meses }
+            }).render();
+        }
+
+        function graficaCircular(id, tipo) {
+            new ApexCharts(document.getElementById(id), {
+                chart: { type: tipo },
+                series: ventas,
+                labels: meses
+            }).render();
+        }
+
+        graficaEjes('barras', 'bar');
+        graficaEjes('lineas', 'line');
+        graficaEjes('area', 'area');
+        graficaCircular('pastel', 'pie');
+        graficaCircular('dona', 'donut');
+        graficaEjes('radar', 'radar');
+    </script>
+</body>
+</html>
